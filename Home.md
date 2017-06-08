@@ -54,3 +54,23 @@ The database will be in charge of persisting all incoming and outgoing informati
 Finally, the **SBM** executes the services that are required by the allocation of the necessary resources in a specific execution space, taking into account its architecture (32 or 64 bits) also. Once the service is started, it is monitored to know its status, in addition to watching its execution time, if so established. Additional to this, each service must have the necessary resources to carry out the task or tasks that are its own. For example access to a mail server, a specific network address, database, etc, that is, any resource that the service may require within the environment or domain in which it is running.
 
 Due to isolation, security and scalability issues, it is advisable to have two separate deployment environments. In the first one that we can identify as the application server, it can contains the web server that supports the Web Services and the Core of the solution as a Windows service. In the second, a Data Server with the solution database.
+
+Everything that can be executed in the SBM is a service, and that is the unique unit of execution. Each service can be as simple or complex as needed, although as defined, it must be specific and preferably of low complexity. A service thus established is packed in a component that will run under the architecture of the SBM. In summary, a service should have  the following characteristics:
+
+* **Specific:** does a discrete task or set of simple tasks
+* **Clear purpose:** solves a specific problem or need
+* **Limited complexity:** it must be simple, if it is very complex it may have to be divided
+* **Low resources:** you must use as few resources as possible (RAM, CPU, etc.)
+* **Limited execution time:** must have a maximum execution time
+
+Each service is executed as a single, autonomous process, nevertheless it is possible to create dependencies with other services. The concept of dependency establishes a parent - child relationship, whose sole objective is to define precedence and thus avoid the execution of a dependent service, if the parent did not execute successfully. In this way, a simple conditional execution relationship between services can be established.
+
+All the services invoked can be executed at the same time on demand, even the same service, establishing an service execution pool that can grow as much as necessary, or resources are available in the SBM execution environment. However, a particular service may be classified as single-execution, preventing more than one instance of that same service from being run at the same time.
+
+Each service then exposes a set of properties that determines its behavior and the handling that the SBM will give when it is instantiated. These properties are:
+
+* **Execution model:** If it supports simultaneous instances (parallel execution) or not
+* **Platform:** Indicates whether it is 32 or 64 bits
+* **Relationship:** If it have dependency on another service
+* **Time limit:** maximum execution time of the service
+
