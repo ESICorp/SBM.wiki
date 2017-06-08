@@ -1,6 +1,6 @@
-# Simple Bath Manager
+## Simple Bath Manager
 
-## Project Description
+### Introduction
 
 Nowadays batch applications are still a key piece of software in most organizations because a widely amount of business processes are amenable to batch processing. While online systems can also function when manual intervention is not desired, they are not typically optimized to perform high-volume, repetitive tasks. Therefore, even new systems usually contain one or more batch applications for updating information at the end of the day, generate reports, convert file formats, general asynchronous processing, and other non-interactive tasks that must complete reliably within certain business deadlines.
 
@@ -13,13 +13,13 @@ Generally speaking, the product comes ready as an out of the box solution, which
 In short, just using the components included, you can for example: read a data source like an SQL DB and then write an Excel XML report file with the basic ETL component, create a new folder in a specific place and copy such Excel file on it from the current location with the OS command executor, then send it via e-mail with the mail service component, etc.
 
 
-## What is and what is not
+### What is and what is not
 
 **SBM** is not a framework or API of any kind. Is not a language extension or a new development paradigm. 
 
 **SBM** is an application (Windows service), it is a complete solution to manage, execute, control, log and catalog your batch service needs. Is an integration software and a component oriented Middleware. You can develop any batch program for **SBM** using standard tools such as the C# or VB language (like others) and the .Net Framework, following only some simple rules. You can also use the generic "ready to run" services already included. You should install the application with the installer taking into account all the prerequisites, and then you can configure it with your preferences. And that's it, you're ready to use **SBM**.
 
-## Services Federation concept
+### Services Federation concept
 
 As a definition and extending the bath program concept, each component that can be run under SBM can be seeing as a service. This kind of service should be specific, with a clear purpose, with low or limited complexity, always keeping the resources consumption as low as possible, and must have a maximum time interval for its execution. If your services are designed with this conception in mind, you can build a wide range of common service blocks that can collaborate with each other or serve many diverse application or systems.
  
@@ -27,10 +27,22 @@ After successfully implements some services, you probably realize that a few cou
 
 As more and more services are incorporated, the ecosystem of services becomes more complex. Because of this, you must prioritize the development of services that can be shared with many applications or systems, making it reusable. The more reusable your service is, the more applications or systems could take advantage of that service. Since this type of service has some specific behavior and / or uses specific resources and / or follows certain common business rules, it must be considered different from a generic service. From the organizational point of view, we call this type of service a "standard service". In short:
 
-* Generic Service: general tasks, highly decoupled from resources / environment
-* Standard Service: common business rules, low coupled from resources / environment
-* Specialized services: specific business rules, highly coupled from resources / environment
+* **Generic Service:** general tasks, highly decoupled from resources / environment
+* **Standard Service:** common business rules, low coupled from resources / environment
+* **Specialized services:** specific business rules, highly coupled from resources / environment
 
 This set of generic, standard and specialized services makes up the so-called Service Federation Concept. These Federation of Services can be consumed on demand within the organization, or scheduled to run at specific dates.
 
 SBM was designed to extract the maximum potential of this Services Federation concept, keeping a complete catalog of services and meeting all requirements of on demand or deferred execution. Having at the same time, the control and tracing mechanisms to follow every event and execution result of each dispatched service. 
+
+### SBM Architecture
+
+The solution includes the implementation of a specialized Windows service to manage the execution of assemblies or specific components (services), two Web Services that will allow interaction with the solution, and a dedicated database. The two web services will establish the ways to invoke, from different applications, the offered services and later obtain the corresponding result notification or status information. These applications must be previously registered with the solution to be able to operate, in order to instantiate these services, they must provide an internal code that identifies it, in addition to a private key or token.
+
+The first Web Service named SBM_QUEUE (SBM_Q) will be used to manage service requests. Each application requesting a particular service will invoke it by specifying the required service, a private identifier of the requesting application or owner, and finally the corresponding parameters. The WS SBM_Q will validate the request and, if successful, enqueue the request by returning the process ID assigned to it.
+
+The second Web Service named SBM_QUERY (SBM_QRY) will be in charge of supplying information of both catalog (the services available for a particular application) and the state of the processes ordered and queued, for example, for a particular process identifier, or for a range of dates.
+
+These two Web Services make up the SBM APIs, and are the only mechanism available to interact with the solution from other applications.
+
+![SBM Architecture](https://github.com/ESICorp/SBM/blob/master/Docs/Arquitecture.png?raw=true)
