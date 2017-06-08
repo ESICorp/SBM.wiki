@@ -59,7 +59,7 @@ Everything that can be executed in the **SBM** is a service, and that is the uni
 
 * **Specific:** does a discrete task or set of simple tasks
 * **Clear purpose:** solves a specific problem or need
-* **Limited complexity:** it must be simple, if it is very complex it may have to be divided
+* **Limited complexity:** it must be simple, if it is too complex it may have to be divided
 * **Low resources:** you must use as few resources as possible (RAM, CPU, etc.)
 * **Limited execution time:** must have a maximum execution time
 
@@ -86,3 +86,8 @@ The core of the system consists of three main modules, the service pool manager 
 ![SBM Architecture](https://github.com/ESICorp/SBM/blob/master/Docs/Arquitecture2.png?raw=true)
 
 
+The service pool manager has the purpose of maintaining and controlling the set of services that are running. This list sets records that the system will keep updated. Monitoring the state of the object pool allows the control of resources in use (number of running services, processing time and memory) as well as detect abnormal termination events during the execution of each one, making it possible to be registered in the system log.
+
+Part of the SBM's responsibility will be to run scheduled services. For this purpose the scheduler module is available, which has a simple time event control scheme defined, in order to determine if any service should be executed. When any execution condition is satisfied, the module executes the running request automatically and directly.
+
+Finally, the service dispatcher makes the execution of requested services, taking into account the availability of resources and recording their evolution. It is composed of a queue of pending processes and a result queue where the product of the executed service is recorded. Its responsibility is to execute the requested services creating the appropriate environment, considering also the own service restrictions and system resources.
