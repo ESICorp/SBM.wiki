@@ -27,9 +27,9 @@ After successfully implements some services, you probably realize that a few cou
 
 As more and more services are incorporated, the ecosystem of services becomes more complex. Because of this, you must prioritize the development of services that can be shared with many applications or systems, making it reusable. The more reusable your service is, the more applications or systems could take advantage of that service. Since this type of service has some specific behavior and / or uses specific resources and / or follows certain common business rules, it must be considered different from a generic service. From the organizational point of view, we call this type of service a "standard service". In short:
 
-_ Generic Service: general tasks, highly decoupled from resources / environment
-_ Standard Service: common business rules, low coupled from resources / environment
-_ Specialized services: specific business rules, highly coupled from resources / environment
+* Generic Service: general tasks, highly decoupled from resources / environment
+* Standard Service: common business rules, low coupled from resources / environment
+* Specialized services: specific business rules, highly coupled from resources / environment
 
 This set of generic, standard and specialized services makes up the so-called Service Federation Concept. These Federation of Services can be consumed on demand within the organization, or scheduled to run at specific dates.
 
