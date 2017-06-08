@@ -21,7 +21,7 @@ In short, just using the components included, you can for example: read a data s
 
 ### Services Federation concept
 
-As a definition and extending the bath program concept, each component that can be run under SBM can be seeing as a service. This kind of service should be specific, with a clear purpose, with low or limited complexity, always keeping the resources consumption as low as possible, and must have a maximum time interval for its execution. If your services are designed with this conception in mind, you can build a wide range of common service blocks that can collaborate with each other or serve many diverse application or systems.
+As a definition and extending the bath program concept, each component that can be run under **SBM** can be seeing as a service. This kind of service should be specific, with a clear purpose, with low or limited complexity, always keeping the resources consumption as low as possible, and must have a maximum time interval for its execution. If your services are designed with this conception in mind, you can build a wide range of common service blocks that can collaborate with each other or serve many diverse application or systems.
  
 After successfully implements some services, you probably realize that a few could be widely used, transforming it into a common or generic service. A clear example of these generic components are the generic services already included with the solution. Thus, you soon have a collection of generic services and specialized services also. These last one are services which implements certain tasks or operations that are specific or unique in your organization, and in many ways are related to a particular resources and environments.
 
@@ -33,7 +33,7 @@ As more and more services are incorporated, the ecosystem of services becomes mo
 
 This set of generic, standard and specialized services makes up the so-called Service Federation Concept. These Federation of Services can be consumed on demand within the organization, or scheduled to run at specific dates.
 
-SBM was designed to extract the maximum potential of this Services Federation concept, keeping a complete catalog of services and meeting all requirements of on demand or deferred execution. Having at the same time, the control and tracing mechanisms to follow every event and execution result of each dispatched service. 
+**SBM** was designed to extract the maximum potential of this Services Federation concept, keeping a complete catalog of services and meeting all requirements of on demand or deferred execution. Having at the same time, the control and tracing mechanisms to follow every event and execution result of each dispatched service. 
 
 ### SBM Architecture
 
@@ -43,7 +43,7 @@ The first Web Service named SBM_QUEUE (SBM_Q) will be used to manage service req
 
 The second Web Service named SBM_QUERY (SBM_QRY) will be in charge of supplying information of both catalog (the services available for a particular application) and the state of the processes ordered and queued, for example, for a particular process identifier, or for a range of dates.
 
-These two Web Services make up the SBM APIs, and are the only mechanism available to interact with the solution from other applications.
+These two Web Services make up the **SBM** APIs, and are the only mechanism available to interact with the solution from other applications.
 
 
 ![SBM Architecture](https://github.com/ESICorp/SBM/blob/master/Docs/Arquitecture.png?raw=true)
@@ -55,7 +55,7 @@ Finally, the **SBM** executes the services that are required by the allocation o
 
 Due to isolation, security and scalability issues, it is advisable to have two separate deployment environments. In the first one that we can identify as the application server, it can contains the web server that supports the Web Services and the Core of the solution as a Windows service. In the second, a Data Server with the solution database.
 
-Everything that can be executed in the SBM is a service, and that is the unique unit of execution. Each service can be as simple or complex as needed, although as defined, it must be specific and preferably of low complexity. A service thus established is packed in a component that will run under the architecture of the SBM. In summary, a service should have  the following characteristics:
+Everything that can be executed in the **SBM** is a service, and that is the unique unit of execution. Each service can be as simple or complex as needed, although as defined, it must be specific and preferably of low complexity. A service thus established is packed in a component that will run under the architecture of the **SBM**. In short, a service should have  the following characteristics:
 
 * **Specific:** does a discrete task or set of simple tasks
 * **Clear purpose:** solves a specific problem or need
@@ -65,12 +65,24 @@ Everything that can be executed in the SBM is a service, and that is the unique 
 
 Each service is executed as a single, autonomous process, nevertheless it is possible to create dependencies with other services. The concept of dependency establishes a parent - child relationship, whose sole objective is to define precedence and thus avoid the execution of a dependent service, if the parent did not execute successfully. In this way, a simple conditional execution relationship between services can be established.
 
-All the services invoked can be executed at the same time on demand, even the same service, establishing an service execution pool that can grow as much as necessary, or resources are available in the SBM execution environment. However, a particular service may be classified as single-execution, preventing more than one instance of that same service from being run at the same time.
+All the services invoked can be executed at the same time on demand, even the same service, establishing an service execution pool that can grow as much as necessary, or resources are available in the **SBM** execution environment. However, a particular service may be classified as single-execution, preventing more than one instance of that same service from being run at the same time.
 
-Each service then exposes a set of properties that determines its behavior and the handling that the SBM will give when it is instantiated. These properties are:
+Each service then exposes a set of properties that determines its behavior and the handling that the **SBM** will give when it is instantiated. These properties are:
 
 * **Execution model:** If it supports simultaneous instances (parallel execution) or not
 * **Platform:** Indicates whether it is 32 or 64 bits
 * **Relationship:** If it have dependency on another service
 * **Time limit:** maximum execution time of the service
+
+To run a service, SBM must receive a specific request that can be produced from either the web service, or from the internal system scheduler. While clients makes requests and queries directly on the web services arranged for this purpose, the scheduler works enqueueing directly the services that must be executed, according to their planning.
+
+### Core components
+
+To configure the SBM operation, the launch module is responsible for reading the parameterization of the system and set it verifying that it complies with ranges and preset values.
+
+The core of the system consists of three main modules, the service pool manager being executed, the scheduler and the service provider or dispatcher.
+
+
+![SBM Architecture](https://github.com/ESICorp/SBM/blob/master/Docs/Arquitecture2.png?raw=true)
+
 
