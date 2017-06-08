@@ -86,8 +86,64 @@ The core of the system consists of three main modules, the service pool manager 
 ![SBM Architecture](https://github.com/ESICorp/SBM/blob/master/Docs/Arquitecture2.png?raw=true)
 
 
-The service pool manager has the purpose of maintaining and controlling the set of services that are running. This list sets records that the system will keep updated. Monitoring the state of the object pool allows the control of resources in use (number of running services, processing time and memory) as well as detect abnormal termination events during the execution of each one, making it possible to be registered in the system log.
+The _Service Pool Manager_ has the purpose of maintaining and controlling the set of services that are running. This set of services represents records that the system will keep updated. Monitoring the state of the service pool allows the control of resources in use (number of running services, processing time and memory) as well as detect abnormal termination events during the execution of each one, updating also the system log.
 
-Part of the SBM's responsibility will be to run scheduled services. For this purpose the scheduler module is available, which has a simple time event control scheme defined, in order to determine if any service should be executed. When any execution condition is satisfied, the module executes the running request automatically and directly.
+Part of the **SBM's** responsibility will be to run scheduled services. The _Scheduler_ module has this purpose, which has a simple time-controlled event scheme, to determine whether any service should be executed. When any execution condition is met, the module made the execution request automatically and directly.
 
-Finally, the service dispatcher makes the execution of requested services, taking into account the availability of resources and recording their evolution. It is composed of a queue of pending processes and a result queue where the product of the executed service is recorded. Its responsibility is to execute the requested services creating the appropriate environment, considering also the own service restrictions and system resources.
+Finally, the _Service Dispatcher_ runs the requested services, taking into account the availability of resources and recording their evolution. It is composed of a queue of pending processes and a result queue where the product of the executed service is recorded. Its responsibility is to execute the requested services creating the appropriate environment, considering also the own service restrictions and system resources.
+
+### Usage Scenarios
+
+A typical batch program usually reads a large number of records from a database, a file or a queue, then processes the data in some way and finally writes that modified data. **SBM** automates this basic iteration, providing the ability to process similar transactions as a set, usually in an offline environment, without any user interaction, and asynchronously. Batch and asynchronous processes are part of most IT projects and **SBM** provides a complete and robust control and running environment.
+
+Business Objectives
+
+* Running of periodic and on-demand services
+* Running of concurrent or parallel processing services.
+* Manually or on demand cancel and restart services
+* Sequential execution of dependent processes
+* Services monitoring and traceability 
+* Structuring related services in composed units called Jobs
+
+Technical Objectives
+
+* Developers use the SBM model: they focus on the logic of the process and what needs to be resolved, using their usual development tools.
+* There is a clear separation between infrastructure, execution environment and the batch process or service.
+* The services presents an autonomous implementation model from SBM
+* The model provides a common set of interfaces and methods to request service executing and information from clients
+* The solution provides a set of basic generic services ready for use.
+* Easy to configure, customize and start up.
+
+### General Principles and Guidelines
+
+The following are a number of key principles, guidelines and general considerations to observe when building a service.
+
+* A batch architecture typically affects online architecture and vice versa. It is necessary to design with architectures and environments in mind, using common building blocks as often as possible.
+
+* Simplify as much as possible and avoid the construction of complex logical structures applied to the same service. Reuse before redoing.
+
+* Process the data as close as possible to the physical location where they reside.
+
+* Minimize the use of system resources, especially I / Os. ​​Perform as many operations as possible on the internal memory.
+
+* Review the application's I / O (analyze SQL statements) to ensure that unnecessary physical I / O is avoided. In particular, we must look for the following four common defects:
+
+* * Reading data for each transaction when data can be read once and cached or stored in a workspace.
+
+* * Reread data for a transaction where the data was previously read in the same transaction.
+
+* * Causing unnecessary table or index scans.
+
+* * Do not specify key values ​​in the WHERE clause of an SQL statement.
+
+* Optimize processes. For example, if you need to show the result of a calculation or summarize some data, do it if possible when the data is processed initially, avoiding to go through that data again at the end.
+
+* Program services observing good security and development practices. The system is as weak as the weakest of the implemented services.
+
+* Always assume the worst with respect to data integrity. Insert proper checks and validate records to maintain data integrity.
+
+* Implement checksums for internal validation where possible. For example, flat files must have a trailer record that indicates the total records in the file and and appropiate key fields.
+
+* Plan and run stress tests as early as possible in an appropriate environment with realistic data volumes.
+
+* Plan a comprehensive and consistent backup policy.
