@@ -107,9 +107,9 @@ Business Objectives
 
 Technical Objectives
 
-* Developers use the SBM model: they focus on the logic of the process and what needs to be resolved, using their usual development tools.
+* Developers use the **SBM** model: they focus on the logic of the process and what needs to be resolved, using their usual development tools.
 * There is a clear separation between infrastructure, execution environment and the batch process or service.
-* The services presents an autonomous implementation model from SBM
+* The services presents an autonomous implementation model from **SBM**
 * The model provides a common set of interfaces and methods to request service executing and information from clients
 * The solution provides a set of basic generic services ready for use.
 * Easy to configure, customize and start up.
@@ -128,13 +128,13 @@ The following are a number of key principles, guidelines and general considerati
 
 * Review the application's I / O (analyze SQL statements) to ensure that unnecessary physical I / O is avoided. In particular, we must look for the following four common defects:
 
-* * Reading data for each transaction when data can be read once and cached or stored in a workspace.
+    * Reading data for each transaction when data can be read once and cached or stored in a workspace.
 
-* * Reread data for a transaction where the data was previously read in the same transaction.
+    * Reread data for a transaction where the data was previously read in the same transaction.
 
-* * Causing unnecessary table or index scans.
+    * Causing unnecessary table or index scans.
 
-* * Do not specify key values ​​in the WHERE clause of an SQL statement.
+    * Do not specify key values ​​in the WHERE clause of an SQL statement.
 
 * Optimize processes. For example, if you need to show the result of a calculation or summarize some data, do it if possible when the data is processed initially, avoiding to go through that data again at the end.
 
