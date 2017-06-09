@@ -93,7 +93,7 @@ The _Service Pool Manager_ has the purpose of maintaining and controlling the se
 
 Part of the **SBM's** responsibility will be to run scheduled services. The _Scheduler_ module has this purpose, which has a simple time-controlled event scheme, to determine whether any service should be executed. When any execution condition is met, the module made the execution request automatically and directly.
 
-Finally, the _Service Dispatcher_ runs the requested services, taking into account the resources availability and recording their evolution. It's responsibility is to execute the requested services creating the appropriate environment, considering also the own service restrictions and system resources. It's composed of a queue of pending processes and a result queue where the product of the executed service is saved. 
+Finally, the _Service Dispatcher_ runs the requested services, consider the resources availability and recording their evolution. It's responsibility is to execute the requested services creating the appropriate environment, considering also the own service restrictions and system resources. It's composed of a queue of pending processes and a result queue where the product of the executed service is saved. 
 
 
 ### Usage Scenarios
