@@ -147,3 +147,48 @@ The following are a number of key principles, guidelines and general considerati
 * Plan and run stress tests as early as possible in an appropriate environment with realistic data volumes.
 
 * Plan a comprehensive and consistent backup policy.
+
+### Development Strategies
+
+To help design and implement batch systems or services, designers and programmers need to identify basic blocks and patterns to implement. Business logic must be broken down into a series of steps that can be implemented using the following standard building blocks:
+
+* **Conversion Applications:** For a given file, perform the required conversion to another format for processing.
+
+* **Validation applications:** Validations ensure that all input and output registers are correct and consistent. Typically, validation is based on file headers and footers, checksums and validation algorithms, as well as log level cross checks.
+
+* **Extraction Applications:** Reads a recordset from a database or input file, selects records based on predefined rules, and writes the records to an output file.
+
+* **Extract / Update Applications:** An application that reads records from a database or an input file, and makes changes to a database or an output file driven by the data found in each input record.
+
+* **Processing and Updating Applications:** An application that performs processing on input transactions from an extract or a validation application. The processing will usually involve reading a database to obtain data required for processing, potentially updating the database and creating records for output processing.
+
+* **Output/Format Applications:** Applications reading an input file, restructures data from this record according to a standard format, and produces an output file for printing or transmission to another program or system.
+
+In addition to the main building blocks, each application may use one or more of standard utility steps, such as:
+
+* Sort - A Program that reads an input file and produces an output file where records have been re-sequenced according to a sort key field in the records. Sorts are usually performed by standard system utilities.
+
+* Split - A program that reads a single input file, and writes each record to one of several output files based on a field value. Splits can be tailored or performed by parameter-driven standard system utilities.
+
+* Merge - A program that reads records from multiple input files and produces one output file with combined data from the input files. Merges can be tailored or performed by parameter-driven standard system utilities.
+
+The basis of any batch system is the processing strategy. Among the factors influencing the selection of this strategy are: estimated data volume, concurrency with online systems or with other batch systems, available time process windows, etc.
+
+### **SBM** Workflow 
+
+The services or batch processes must be incorporated into the **SBM** catalog so that they can be used. Once configured, they are ready for management within the system architecture.
+
+The services that exist in the catalog and that are enabled, can be invoked from two different sources: from the scheduler or from the web service called from a client.
+
+Whatever the origin of the request, if it is viable, it is proceeded to queue the request by creating a record in the queue of pending requests. This registry is assigned with a unique ID that will act as a handler.
+
+The **SBM** reviews this queue of pending requests at regular intervals, taking each of them in strict order of arrival (FIFO: first in first out). When taking one register, it is moved to the table of dispatched records, to begin with the procedures tending to instantiate the requested service and parameterize the it as appropriate.
+
+If all the prerequisites are met, then the service is instantiated in an exclusive execution thread, passing the parameters that could be associated with it. Otherwise, the SBM logs the problem detected in the own record of the table of dispatched records.
+
+At that moment, the service start to run being monitored by the **SBM**. This monitoring is intended to ensure that it does not exceed the maximum execution time, or suffers a fatal error that produces its abrupt termination. In case of being detected that the time limit is exceeded, the system cancels the service by killing the process in the assigned thread, and then logs the newness in the table of records dispatched according to the handler of the service. A similar effect occurs if a client request to cancel a running service. In the case of an unexpected termination, the system also records the anomalous event with the information that it can collect, in the same table according to the handler that corresponds to it.
+
+If, on the other hand, the service terminates within the expected time and on its own, it must report to **SBM** its termination status and its result, persisting those data also within its own register, in the table of dispatched records.
+
+From any client application it is also possible to check the status of any service invoked, as well as its result from the methods exposed by the corresponding web service. Either individually with a specific ID, or with other concrete selection patterns.
+
