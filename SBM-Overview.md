@@ -19,6 +19,7 @@ In short, just using the components included, you can for example: read a data s
 
 **SBM** is an application (Windows service), it is a complete solution to manage, execute, control, log and catalog your batch service needs. Is an integration software and a component oriented Middleware. You can develop any batch program for **SBM** using standard tools such as the C# or VB language (like others) and the .Net Framework, following only some simple rules. You can also use the generic "ready to run" services already included. You should install the application with the installer taking into account all the prerequisites, and then you can configure it with your preferences. And that's it, you're ready to use **SBM**.
 
+
 ### Services Federation concept
 
 As a definition and extending the bath program concept, each component that can be run under **SBM** can be seeing as a service. This kind of service should be specific, with a clear purpose, with low or limited complexity, always keeping the resources consumption as low as possible, and must have a maximum time interval for its execution. If your services are designed with this conception in mind, you can build a wide range of common service blocks that can collaborate with each other or serve many diverse application or systems.
@@ -34,6 +35,7 @@ As more and more services are incorporated, the ecosystem of services becomes mo
 This set of generic, standard and specialized services makes up the so-called Service Federation Concept. These Federation of Services can be consumed on demand within the organization, or scheduled to run at specific dates.
 
 **SBM** was designed to extract the maximum potential of this Services Federation concept, keeping a complete catalog of services and meeting all requirements of on demand or deferred execution. Having at the same time, the control and tracing mechanisms to follow every event and execution result of each dispatched service. 
+
 
 ### SBM Architecture
 
@@ -76,9 +78,10 @@ Each service then exposes a set of properties that determines its behavior and t
 
 To run a service, SBM must receive a specific request that can be produced from either the web service, or from the internal system scheduler. While clients makes requests and queries directly on the web services arranged for this purpose, the scheduler works enqueueing directly the services that must be executed, according to their planning.
 
+
 ### Core components
 
-To configure the SBM operation, the launch module is responsible for reading the parameterization of the system and set it verifying that it complies with ranges and preset values.
+To configure the **SBM** operation, the launch module is responsible for reading the parameterization of the system and set it verifying that it complies with ranges and preset values.
 
 The core of the system consists of three main modules, the service pool manager being executed, the scheduler and the service provider or dispatcher.
 
@@ -91,6 +94,7 @@ The _Service Pool Manager_ has the purpose of maintaining and controlling the se
 Part of the **SBM's** responsibility will be to run scheduled services. The _Scheduler_ module has this purpose, which has a simple time-controlled event scheme, to determine whether any service should be executed. When any execution condition is met, the module made the execution request automatically and directly.
 
 Finally, the _Service Dispatcher_ runs the requested services, taking into account the availability of resources and recording their evolution. It is composed of a queue of pending processes and a result queue where the product of the executed service is recorded. Its responsibility is to execute the requested services creating the appropriate environment, considering also the own service restrictions and system resources.
+
 
 ### Usage Scenarios
 
@@ -113,6 +117,7 @@ Technical Objectives
 * The model provides a common set of interfaces and methods to request service executing and information from clients
 * The solution provides a set of basic generic services ready for use.
 * Easy to configure, customize and start up.
+
 
 ### General Principles and Guidelines
 
@@ -148,6 +153,7 @@ The following are a number of key principles, guidelines and general considerati
 
 * Plan a comprehensive and consistent backup policy.
 
+
 ### Development Strategies
 
 To help design and implement batch systems or services, designers and programmers need to identify basic blocks and patterns to implement. Business logic must be broken down into a series of steps that can be implemented using the following standard building blocks:
@@ -173,6 +179,7 @@ In addition to the main building blocks, each application may use one or more of
 * Merge - A program that reads records from multiple input files and produces one output file with combined data from the input files. Merges can be tailored or performed by parameter-driven standard system utilities.
 
 The basis of any batch system is the processing strategy. Among the factors influencing the selection of this strategy are: estimated data volume, concurrency with online systems or with other batch systems, available time process windows, etc.
+
 
 ### **SBM** Workflow 
 
