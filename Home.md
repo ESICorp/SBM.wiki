@@ -170,7 +170,7 @@ To help design and implement batch systems or services, designers and programmer
 
 * **Output/Format Applications:** Applications reading an input file, restructures data from this record according to a standard format, and produces an output file for printing or transmission to another program or system.
 
-In addition to the main building blocks, each application may use one or more of standard utility steps, such as:
+In addition to the main building blocks, each application may use one or more of common tasks steps, such as:
 
 * Sort - A Program that reads an input file and produces an output file where records have been re-sequenced according to a sort key field in the records. Sorts are usually performed by standard system utilities.
 
