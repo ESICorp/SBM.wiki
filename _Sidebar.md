@@ -1,5 +1,5 @@
-[Introduction](https://github.com/ESICorp/SBM/wiki#Introduction)
-[What is and what is not](https://github.com/ESICorp/SBM/wiki#What is and what is not)
+[Introduction]https://github.com/ESICorp/SBM/wiki#introduction
+[What is and what is not]https://github.com/ESICorp/SBM/wiki#what-is-and-what-is-not
 [Services Federation concept](https://github.com/ESICorp/SBM/wiki#Services Federation concept)
 [SBM Architecture](https://github.com/ESICorp/SBM/wiki#SBM Architecture)
 [Core components](https://github.com/ESICorp/SBM/wiki#Core components)
