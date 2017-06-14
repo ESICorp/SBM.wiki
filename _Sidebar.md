@@ -2,16 +2,16 @@
 
 [What is and what is not]https://github.com/ESICorp/SBM/wiki#what-is-and-what-is-not
 
-[Services Federation concept](https://github.com/ESICorp/SBM/wiki#Services Federation concept)
+[Services Federation concept](https://github.com/ESICorp/SBM/wiki#services-federation-concept)
 
-[SBM Architecture](https://github.com/ESICorp/SBM/wiki#SBM Architecture)
+[SBM Architecture](https://github.com/ESICorp/SBM/wiki#SBM-Architecture)
 
-[Core components](https://github.com/ESICorp/SBM/wiki#Core components)
+[Core components](https://github.com/ESICorp/SBM/wiki#Core-components)
 
-[Usage Scenarios](https://github.com/ESICorp/SBM/wiki#Usage Scenarios)
+[Usage Scenarios](https://github.com/ESICorp/SBM/wiki#Usage-Scenarios)
 
-[General Principles and Guidelines](https://github.com/ESICorp/SBM/wiki#General Principles and Guidelines)
+[General Principles and Guidelines](https://github.com/ESICorp/SBM/wiki#General-Principles-and-Guidelines)
 
-[Development Strategies](https://github.com/ESICorp/SBM/wiki#Development Strategies)
+[Development Strategies](https://github.com/ESICorp/SBM/wiki#Development-Strategies)
 
-[SBM Workflow](https://github.com/ESICorp/SBM/wiki#SBM Workflow)
+[SBM Workflow](https://github.com/ESICorp/SBM/wiki#SBM-Workflow)
