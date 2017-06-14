@@ -185,17 +185,16 @@ The basis of any batch system is the processing strategy. Among the factors infl
 
 The services or batch processes must be incorporated into the **SBM** catalog so that they can be used. Once configured, they are ready for management within the system architecture.
 
-The services that exist in the catalog and that are enabled, can be invoked from two different sources: from the scheduler or from the web service called from a client.
+The services listed and enabled in the catalog can be invoked from two different sources: from the scheduler and / or invoked from the web service.
 
-Whatever the origin of the request, if it is viable, it is proceeded to queue the request by creating a record in the queue of pending requests. This registry is assigned with a unique ID that will act as a handler.
+Whatever the origin of the request is, if it is viable, **SBM** will proceed to queue the request by creating a record in the queue of pending requests. This new record have a unique ID that will act as a handler.
 
-The **SBM** reviews this queue of pending requests at regular intervals, taking each of them in strict order of arrival (FIFO: first in first out). When taking one register, it is moved to the table of dispatched records, to begin with the procedures tending to instantiate the requested service and parameterize the it as appropriate.
+**SBM** reviews this queue of pending requests at regular intervals, taking each of them in strict order of arrival (FIFO: first in first out). When the application take one record, it is moved to the table of dispatched records, to begin with the procedures tending to instantiate the requested service and parameterize it as appropriate.
 
-If all the prerequisites are met, then the service is instantiated in an exclusive execution thread, passing the parameters that could be associated with it. Otherwise, the SBM logs the problem detected in the own record of the table of dispatched records.
+If all the prerequisites are met, then the service is instantiated in an exclusive execution thread, passing the parameters that could be associated with it. Otherwise, the SBM logs the detected problem in the same record of dispatched services table.
 
-At that moment, the service start to run being monitored by the **SBM**. This monitoring is intended to ensure that it does not exceed the maximum execution time, or suffers a fatal error that produces its abrupt termination. In case of being detected that the time limit is exceeded, the system cancels the service by killing the process in the assigned thread, and then logs the newness in the table of records dispatched according to the handler of the service. A similar effect occurs if a client request to cancel a running service. In the case of an unexpected termination, the system also records the anomalous event with the information that it can collect, in the same table according to the handler that corresponds to it.
+At that moment, the service start his execution being monitored by the **SBM**. This monitoring is intended to ensure that it does not exceed the maximum execution time, or suffers a fatal error that produces an abrupt termination. In a case of an exceeded time limit, the system cancels the service by killing the process in the assigned thread, and then logs the newness in the table of dispatched services according to the handler of the service. A similar effect occurs if a client request to cancel a specific running service. In case of an unexpected termination, the system also records the anomalous event with the information that it can collect in the same table, according to the handler that corresponds to it.
 
-If, on the other hand, the service terminates within the expected time and on its own, it must report to **SBM** its termination status and its result, persisting those data also within its own register, in the table of dispatched records.
+But if, on the other hand, the service ends normally and within the expected time, it must report to **SBM** the final status and result, persisting those data in the table of dispatched services also, in the his own record.
 
-From any client application it is also possible to check the status of any service invoked, as well as its result from the methods exposed by the corresponding web service. Either individually with a specific ID, or with other concrete selection patterns.
-
+Is also possible check the status of any service invoked from any client application, as well as its result with the methods exposed by the corresponding web service. Either individually with a specific ID, or with other concrete selection patterns.
